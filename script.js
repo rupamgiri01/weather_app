@@ -1,3 +1,24 @@
+
+const checkbox = document.getElementById('checkbox');
+
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    checkbox.checked = true;
+}
+
+
+checkbox.addEventListener('change', () => {
+    if (checkbox.checked) {
+        document.body.classList.add('dark-mode');
+        localStorage.setItem('theme', 'dark'); // Save to browser memory
+    } else {
+        document.body.classList.remove('dark-mode');
+        localStorage.setItem('theme', 'light'); // Save to browser memory
+    }
+});
+
+
 async function getWeather() {
   const city = document.getElementById('city').value;
   const result = document.getElementById('result');
@@ -27,7 +48,6 @@ async function getWeather() {
 
     const w = weatherData.current_weather;
 
-    // Weather emoji mapping
     const icons = {
       0: "☀️",
       1: "🌤",
